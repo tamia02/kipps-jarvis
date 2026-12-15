@@ -85,7 +85,7 @@ API / Webhook trigger  ->  WhatsApp Template (qualification-questions)
 
 - **Trigger.** `https://backend.kipps.ai/campaign/webhook/<campaign-uuid>/dndnode_1/inbound/`
   with an `Authorization: Api-Key <key>` header. Without the header the endpoint answers
-  `401 Authentication credentials were not provided`, which is how the trigger was verified.
+  `401 Authentication credentials were not provided`. The header that works is `Authorization: Api-Key <key>`; a bare `Api-Key:` header is not accepted.
 - **Qualification node.** Prompt written in the node: HOT is a real problem, a timeline and
   a pricing or demo question; WARM is a problem with no timeline or budget; COLD is not
   interested, wrong person or unrelated; UNKNOWN is no reply or too little to judge. It
@@ -103,5 +103,7 @@ API / Webhook trigger  ->  WhatsApp Template (qualification-questions)
 | Campaign create | Verified, 201 |
 | Workflow saved on the canvas | Verified, the campaign page reports it saved |
 | Trigger endpoint exists and needs the API key | Verified, 401 without the header |
-| Campaign start | Blocked by the 09:00-20:00 IST window at the time of writing |
-| WhatsApp template send | Pending: the WhatsApp number is still being connected |
+| Trigger accepts a live lead | Verified 15 Dec 2026: `POST` with `Authorization: Api-Key <key>` returned `200 {"status":"accepted","contact_id":"77e59a2f-...","campaign_id":"1798ca90-..."}`; the contact appeared in Contacts as source `Inbound Webhook` and the campaign participant count went 0 to 1 |
+| Campaign start | Blocked 15 Dec 2026: `400 Workflow is not ready to start` - both WhatsApp nodes still need a template and a sending number |
+| WhatsApp template send | Pending: the WhatsApp number needs Meta onboarding, which needs a payment method on the Integration page |
+
